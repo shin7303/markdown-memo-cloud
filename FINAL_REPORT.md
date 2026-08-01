@@ -20,7 +20,9 @@
 - `pnpm test:coverage`: 3 files / 9 tests success（coverage 18.60%）
 - `pnpm build`: success
 - `pnpm test:e2e --project=chromium`: 2 tests success
-- WebKit E2E、Docker migration/integration、full `pnpm verify`: blocked by environment permissions
+- `pnpm test:e2e`: Chromium 2件成功、WebKit 2件失敗（OS依存ライブラリ不足）
+- `pnpm verify`: 実行済みだが、full E2EのWebKit失敗により不成功
+- Docker migration/integration: Docker socket権限により未実行
 
 ## 仕様変更・ADR
 

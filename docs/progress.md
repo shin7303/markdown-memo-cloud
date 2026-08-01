@@ -71,4 +71,5 @@
 
 ## Phase 12: 最終検証
 
-- [ ] DB reset、`pnpm verify`、Lighthouse、screenshots、external handoff、最終報告
+- [ ] DB reset、`pnpm verify`成功、Lighthouse、screenshots、external handoff（Docker/WebKit権限待ち）
+- [x] 最終報告を作成（環境ブロックを記録）
