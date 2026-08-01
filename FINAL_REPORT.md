@@ -32,7 +32,7 @@
 
 ## Lighthouse / screenshots / production
 
-ランディングページの1440px／375px画像を`docs/screenshots/`へ保存済みです。Docker DBが不足しているため認証済みスクリーンショットとLighthouseは未実施です。本番URLは未設定のため本番スモークテストも未実施です。
+ランディングページの1440px／375px画像を`docs/screenshots/`へ保存済みです。Neon Free（Singapore）へmigrationを適用し、Vercelへ本番デプロイしました。公開URLは <https://markdown-memo-cloud.vercel.app> です。トップ、`/sign-up`、`/api/health`を本番で確認し、DBヘルスは`200 { status: "ok", database: "ok" }`でした。Docker DBが不足しているため認証済みスクリーンショットとLighthouseは未実施です。
 
 ## 外部作業
 

@@ -2,6 +2,8 @@
 
 Markdownで書き、どの端末からでも読める個人用クラウドメモです。日本語UIで、Markdown編集、安全なプレビュー、自動保存、タグ、検索、アーカイブ、ゴミ箱、エクスポートを提供します。
 
+公開URL: <https://markdown-memo-cloud.vercel.app>
+
 ## 主な機能
 
 - Better Authによるメール／パスワード認証とDBセッション
