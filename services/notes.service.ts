@@ -1,7 +1,9 @@
 import { and, eq, isNotNull, sql } from "drizzle-orm";
+import { z } from "zod";
 import { db } from "@/db/client";
 import { noteTags, notes, tags } from "@/db/schema";
 import { errors } from "@/lib/api/errors";
+import { decodeCursor, encodeCursor } from "@/lib/utils/cursor";
 import * as noteRepository from "@/repositories/notes.repository";
 import * as tagRepository from "@/repositories/tags.repository";
 
@@ -17,9 +19,20 @@ export async function getNote(userId: string, id: string) {
 }
 export async function listNotes(
   userId: string,
-  options: Parameters<typeof noteRepository.listNotes>[1],
+  options: Omit<noteRepository.ListNotesOptions, "cursor"> & { cursor?: string },
 ) {
-  const result = await noteRepository.listNotes(userId, options);
+  const decodedCursor = options.cursor ? decodeCursor(options.cursor) : undefined;
+  if (options.cursor && !decodedCursor) throw errors.validation("カーソルが不正です。");
+  const cursor = decodedCursor ?? undefined;
+  if (
+    cursor &&
+    (!z.uuid().safeParse(cursor.id).success ||
+      (options.sort === "updated" && cursor.pinned === undefined) ||
+      (options.sort !== "title" && Number.isNaN(Date.parse(cursor.value))))
+  )
+    throw errors.validation("カーソルが不正です。");
+  const result = await noteRepository.listNotes(userId, { ...options, cursor });
+  const last = result.items.at(-1);
   return {
     items: result.items.map(({ contentMd, ...note }) => ({
       ...note,
@@ -29,7 +42,17 @@ export async function listNotes(
         .trim()
         .slice(0, 120),
     })),
-    nextCursor: result.hasMore ? "more" : null,
+    nextCursor:
+      result.hasMore && last
+        ? encodeCursor({
+            value:
+              options.sort === "title"
+                ? last.title
+                : (options.sort === "created" ? last.createdAt : last.updatedAt).toISOString(),
+            id: last.id,
+            pinned: options.sort === "updated" ? last.isPinned : undefined,
+          })
+        : null,
   };
 }
 

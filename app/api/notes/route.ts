@@ -19,10 +19,7 @@ export async function POST(request: Request) {
   try {
     assertSameOrigin(request);
     const userId = await currentUserId(request);
-    const raw =
-      request.headers.get("content-length") && Number(request.headers.get("content-length")) > 0
-        ? await readJson(request)
-        : {};
+    const raw = request.body ? await readJson(request) : {};
     const note = await notesService.createNote(userId, createNoteSchema.parse(raw).title);
     return ok(
       { id: note.id, title: note.title, version: note.version, createdAt: note.createdAt },

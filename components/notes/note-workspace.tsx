@@ -1,7 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
-import { Archive, ArrowLeft, Copy, FileDown, Pin, Save, Trash2 } from "lucide-react";
+import { Archive, ArrowLeft, Copy, FileDown, Pin, Plus, Save, Trash2, X } from "lucide-react";
 import Link from "next/link";
 import { MarkdownPreview } from "@/components/markdown/markdown-preview";
 import { MarkdownToolbar } from "@/components/notes/markdown-toolbar";
@@ -22,6 +22,7 @@ type Note = {
   isArchived: boolean;
   tags: { id: string; name: string }[];
 };
+type AvailableTag = { id: string; name: string; noteCount: number };
 const stateLabel = {
   saved: "保存済み",
   dirty: "未保存",
@@ -30,7 +31,15 @@ const stateLabel = {
   conflict: "競合があります",
   offline: "オフライン",
 };
-export function NoteWorkspace({ note, userId }: { note: Note; userId: string }) {
+export function NoteWorkspace({
+  note,
+  availableTags,
+  userId,
+}: {
+  note: Note;
+  availableTags: AvailableTag[];
+  userId: string;
+}) {
   const [title, setTitle] = useState(note.title);
   const [contentMd, setContentMd] = useState(note.contentMd);
   const [version, setVersion] = useState(note.version);
@@ -38,6 +47,9 @@ export function NoteWorkspace({ note, userId }: { note: Note; userId: string }) 
   const [recovery, setRecovery] = useState(false);
   const [conflict, setConflict] = useState(false);
   const [draftMessage, setDraftMessage] = useState("");
+  const [tagOptions, setTagOptions] = useState(availableTags);
+  const [selectedTagIds, setSelectedTagIds] = useState(note.tags.map((tag) => tag.id));
+  const [newTagName, setNewTagName] = useState("");
   const onSaved = useCallback(
     (nextVersion: number) => {
       setVersion(nextVersion);
@@ -124,6 +136,52 @@ export function NoteWorkspace({ note, userId }: { note: Note; userId: string }) 
     anchor.click();
     URL.revokeObjectURL(url);
   }
+  async function toggleTag(tagId: string) {
+    const wasSelected = selectedTagIds.includes(tagId);
+    const next = wasSelected
+      ? selectedTagIds.filter((id) => id !== tagId)
+      : [...selectedTagIds, tagId];
+    if (next.length > 10) {
+      setDraftMessage("1つのメモに付けられるタグは10件までです。");
+      return;
+    }
+    if (await patch({ tagIds: next })) {
+      setSelectedTagIds(next);
+      setTagOptions((current) =>
+        current.map((tag) =>
+          tag.id === tagId
+            ? { ...tag, noteCount: Math.max(0, tag.noteCount + (wasSelected ? -1 : 1)) }
+            : tag,
+        ),
+      );
+    }
+  }
+  async function createTag(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const name = newTagName.trim();
+    if (!name) return;
+    const response = await fetch("/api/tags", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name }),
+    });
+    if (!response.ok) {
+      setDraftMessage("タグを作成できませんでした。重複や上限を確認してください。");
+      return;
+    }
+    const { data } = await response.json();
+    setTagOptions((current) => [...current, { ...data, noteCount: 0 }]);
+    setNewTagName("");
+    await toggleTag(data.id);
+  }
+  async function deleteTag(tag: AvailableTag) {
+    if (!confirm(`「${tag.name}」を削除しますか？ ${tag.noteCount}件のメモから解除されます。`))
+      return;
+    const response = await fetch(`/api/tags/${tag.id}`, { method: "DELETE" });
+    if (!response.ok) return;
+    setTagOptions((current) => current.filter((item) => item.id !== tag.id));
+    setSelectedTagIds((current) => current.filter((id) => id !== tag.id));
+  }
   async function saveConflictCopy() {
     const created = await fetch("/api/notes", {
       method: "POST",
@@ -197,6 +255,54 @@ export function NoteWorkspace({ note, userId }: { note: Note; userId: string }) 
           <Trash2 size={17} className="inline" /> ゴミ箱へ
         </button>
       </div>
+      <details className="border-b border-[var(--border)] p-3">
+        <summary className="min-h-11 cursor-pointer py-2 font-medium">
+          タグ（{selectedTagIds.length}/10）
+        </summary>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {tagOptions.map((tag) => {
+            const selected = selectedTagIds.includes(tag.id);
+            return (
+              <span
+                key={tag.id}
+                className="inline-flex overflow-hidden rounded border border-[var(--border)]"
+              >
+                <button
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => void toggleTag(tag.id)}
+                  className={`min-h-11 px-3 ${selected ? "bg-indigo-600 text-white" : ""}`}
+                >
+                  {tag.name}
+                </button>
+                <button
+                  type="button"
+                  aria-label={`${tag.name}タグを削除`}
+                  onClick={() => void deleteTag(tag)}
+                  className="min-h-11 border-l border-[var(--border)] px-2 text-red-700"
+                >
+                  <X size={15} />
+                </button>
+              </span>
+            );
+          })}
+        </div>
+        <form onSubmit={(event) => void createTag(event)} className="mt-3 flex max-w-md gap-2">
+          <label className="flex-1">
+            <span className="sr-only">新しいタグ名</span>
+            <input
+              value={newTagName}
+              onChange={(event) => setNewTagName(event.target.value.slice(0, 30))}
+              maxLength={30}
+              placeholder="新しいタグ"
+              className="min-h-11 w-full rounded border border-[var(--border)] bg-transparent px-3"
+            />
+          </label>
+          <button className="min-h-11 rounded bg-indigo-600 px-3 text-white">
+            <Plus size={16} className="inline" /> 作成
+          </button>
+        </form>
+      </details>
       <div className="flex gap-2 border-b border-[var(--border)] p-2 lg:hidden">
         <button
           className={`min-h-11 rounded px-3 ${mode === "editor" ? "bg-indigo-600 text-white" : ""}`}

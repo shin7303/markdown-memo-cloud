@@ -61,7 +61,7 @@ export function SecurityPanel() {
     );
   }
   async function revoke() {
-    const result = await authClient.revokeSessions();
+    const result = await authClient.revokeOtherSessions();
     setMessage(
       result.error ? "セッションを失効できませんでした。" : "他のセッションを失効しました。",
     );

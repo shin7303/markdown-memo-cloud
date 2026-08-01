@@ -32,7 +32,8 @@
 ## Phase 4: デザインシステム・App Shell
 
 - [x] theme、navigation、responsive shell、状態表示、toast、dialog
-- [ ] 全ブレークポイント、キーボード、スクリーンショットを検証（ブラウザ確認待ち）
+- [ ] 全ブレークポイント、キーボードを検証（認証用DB待ち）
+- [x] 1440px／375pxランディングスクリーンショットを保存
 
 ## Phase 5: メモCRUD
 
@@ -52,7 +53,8 @@
 ## Phase 8: 検索・タグ
 
 - [x] API: 検索、タグCRUD・正規化、filter、sort
-- [ ] UIタグ操作、NOTE-007・クォータ・重複を検証
+- [x] UIタグ操作、サーバー検索・ソート・Cursor追加読込
+- [ ] NOTE-007・クォータ・重複を検証（Docker DB待ち）
 
 ## Phase 9: 設定・エクスポート
 
@@ -62,7 +64,8 @@
 ## Phase 10: セキュリティ・アクセシビリティ
 
 - [x] headers、origin/authorization/log audit、payload limits
-- [ ] axe、keyboard、contrast、dialog focusを検証
+- [x] Chromiumでランディングのaxe critical/seriousとcontrastを検証
+- [ ] 認証画面のaxe、keyboard、dialog focusを検証（Docker DB待ち）
 - [x] `SECURITY.md` と手動確認表を作成
 
 ## Phase 11: CI・文書
@@ -71,5 +74,5 @@
 
 ## Phase 12: 最終検証
 
-- [ ] DB reset、`pnpm verify`成功、Lighthouse、screenshots、external handoff（Docker/WebKit権限待ち）
+- [ ] DB reset、`pnpm verify`成功、Lighthouse、external handoff（Docker/WebKit権限待ち）
 - [x] 最終報告を作成（環境ブロックを記録）

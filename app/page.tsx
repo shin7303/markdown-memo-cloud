@@ -33,6 +33,7 @@ export default function LandingPage() {
         <div
           aria-label="アプリ画面のプレビュー"
           className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-lg"
+          role="img"
         >
           <div className="mb-3 h-5 w-24 rounded bg-indigo-200" />
           <div className="grid h-72 grid-cols-3 gap-3">

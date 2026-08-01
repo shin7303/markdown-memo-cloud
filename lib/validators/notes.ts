@@ -6,7 +6,7 @@ export const listNotesSchema = z.object({
   q: z.string().trim().max(100).optional(),
   tagId: uuid.optional(),
   sort: z.enum(["updated", "created", "title"]).default("updated"),
-  cursor: z.string().max(200).optional(),
+  cursor: z.string().max(1600).optional(),
   limit: z.coerce.number().int().min(1).max(30).default(30),
 });
 export const createNoteSchema = z

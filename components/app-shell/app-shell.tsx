@@ -17,6 +17,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     const response = await fetch("/api/notes", {
       method: "POST",
       headers: { "content-type": "application/json" },
+      body: "{}",
     });
     if (!response.ok) return;
     const { data } = await response.json();

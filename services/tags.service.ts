@@ -10,8 +10,6 @@ export async function listTags(userId: string) {
 }
 export async function createTag(userId: string, name: string) {
   const normalizedName = normalizeTagName(name);
-  const existing = await tagRepository.findTags(userId, []);
-  void existing;
   const [{ count }] = await db
     .select({ count: sql<number>`count(*)::int` })
     .from(tags)
@@ -24,8 +22,10 @@ export async function createTag(userId: string, name: string) {
         .values({ userId, name: name.trim().replace(/\s+/g, " "), normalizedName })
         .returning()
     )[0];
-  } catch {
-    throw new AppError("TAG_CONFLICT", "同じ名前のタグがすでにあります。", 409);
+  } catch (error) {
+    if ((error as { code?: string }).code === "23505")
+      throw new AppError("TAG_CONFLICT", "同じ名前のタグがすでにあります。", 409);
+    throw error;
   }
 }
 export async function renameTag(userId: string, id: string, name: string) {
@@ -43,8 +43,10 @@ export async function renameTag(userId: string, id: string, name: string) {
         .where(and(eq(tags.id, id), eq(tags.userId, userId)))
         .returning()
     )[0];
-  } catch {
-    throw new AppError("TAG_CONFLICT", "同じ名前のタグがすでにあります。", 409);
+  } catch (error) {
+    if ((error as { code?: string }).code === "23505")
+      throw new AppError("TAG_CONFLICT", "同じ名前のタグがすでにあります。", 409);
+    throw error;
   }
 }
 export async function deleteTag(userId: string, id: string) {

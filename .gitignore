@@ -9,6 +9,3 @@ test-results/
 .env.test
 *.tsbuildinfo
 postgres-data/
-docs/screenshots/*.png
-docs/screenshots/*.webp
-!docs/screenshots/.gitkeep

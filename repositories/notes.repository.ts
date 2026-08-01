@@ -9,14 +9,25 @@ import {
   asc,
   ilike,
   exists,
+  gt,
+  lt,
   sql,
   type SQL,
 } from "drizzle-orm";
 import { db } from "@/db/client";
 import { noteTags, notes, tags } from "@/db/schema";
+import type { Cursor } from "@/lib/utils/cursor";
 
 export type NoteView = "active" | "archived" | "trash";
 export type NoteSort = "updated" | "created" | "title";
+export type ListNotesOptions = {
+  view: NoteView;
+  q?: string;
+  tagId?: string;
+  sort: NoteSort;
+  cursor?: Cursor;
+  limit: number;
+};
 
 export async function findNote(userId: string, id: string) {
   return (
@@ -37,10 +48,7 @@ export async function findNoteTags(noteId: string) {
     .where(eq(noteTags.noteId, noteId));
 }
 
-export async function listNotes(
-  userId: string,
-  options: { view: NoteView; q?: string; tagId?: string; sort: NoteSort; limit: number },
-) {
+export async function listNotes(userId: string, options: ListNotesOptions) {
   const conditions: SQL<unknown>[] = [eq(notes.userId, userId)];
   if (options.view === "active")
     conditions.push(isNull(notes.deletedAt), eq(notes.isArchived, false));
@@ -71,6 +79,31 @@ export async function listNotes(
         ),
       )!,
     );
+  }
+  if (options.cursor) {
+    const { cursor } = options;
+    if (options.sort === "title") {
+      conditions.push(
+        or(
+          gt(notes.title, cursor.value),
+          and(eq(notes.title, cursor.value), lt(notes.id, cursor.id)),
+        )!,
+      );
+    } else {
+      const date = new Date(cursor.value);
+      const dateColumn = options.sort === "created" ? notes.createdAt : notes.updatedAt;
+      const afterCursor = or(
+        lt(dateColumn, date),
+        and(eq(dateColumn, date), lt(notes.id, cursor.id)),
+      )!;
+      conditions.push(
+        options.sort === "updated"
+          ? cursor.pinned
+            ? or(eq(notes.isPinned, false), and(eq(notes.isPinned, true), afterCursor))!
+            : and(eq(notes.isPinned, false), afterCursor)!
+          : afterCursor,
+      );
+    }
   }
   const order =
     options.sort === "title"

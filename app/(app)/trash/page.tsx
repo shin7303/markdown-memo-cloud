@@ -6,6 +6,13 @@ export default async function TrashPage() {
   const session = await requireSession("/trash");
   const data = await listNotes(session.user.id, { view: "trash", sort: "updated", limit: 30 });
   return (
-    <NoteList items={data.items} title="ゴミ箱" emptyText="ゴミ箱は空です。" allowCreate={false} />
+    <NoteList
+      items={data.items}
+      nextCursor={data.nextCursor}
+      view="trash"
+      title="ゴミ箱"
+      emptyText="ゴミ箱は空です。"
+      allowCreate={false}
+    />
   );
 }

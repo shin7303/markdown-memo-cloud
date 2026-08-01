@@ -26,6 +26,10 @@ export function AuthForm({
       .toLowerCase();
     const password = String(form.get("password") ?? "");
     const name = String(form.get("name") ?? "").trim();
+    if (email.length > 254) {
+      setError("入力内容を確認してください。");
+      return;
+    }
     if (signUp && password !== String(form.get("confirm") ?? "")) {
       setError("パスワード確認が一致しません。");
       return;
@@ -86,6 +90,7 @@ export function AuthForm({
                 required
                 type="email"
                 name="email"
+                maxLength={254}
                 autoComplete="email"
                 className="mt-1 min-h-11 w-full rounded border border-[var(--border)] bg-transparent px-3"
               />
