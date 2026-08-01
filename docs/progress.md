@@ -21,52 +21,53 @@
 
 ## Phase 2: DB・Drizzle
 
-- [ ] PostgreSQL、Drizzle、スキーマ、マイグレーション、seed、repository基盤、health
-- [ ] Docker DB・migration・seed・初期integration testを検証
+- [x] PostgreSQL、Drizzle、スキーマ、マイグレーション、seed、repository基盤、health
+- [ ] Docker DB・migration・seed・初期integration testを検証（Docker socket権限待ち）
 
 ## Phase 3: Better Auth
 
-- [ ] Email/password認証、DBセッション・レート制限、画面、保護、設定基盤
-- [ ] 認証unit/integrationとAUTH-001/002を検証
+- [x] Email/password認証、DBセッション・レート制限、画面、保護、設定基盤
+- [ ] 認証unit/integrationとAUTH-001/002を検証（Docker DB待ち）
 
 ## Phase 4: デザインシステム・App Shell
 
-- [ ] theme、navigation、responsive shell、状態表示、toast、dialog
-- [ ] 全ブレークポイント、キーボード、スクリーンショットを検証
+- [x] theme、navigation、responsive shell、状態表示、toast、dialog
+- [ ] 全ブレークポイント、キーボード、スクリーンショットを検証（ブラウザ確認待ち）
 
 ## Phase 5: メモCRUD
 
-- [ ] CRUD、複製、ピン、アーカイブ、ゴミ箱、復元、完全削除、ページング
-- [ ] NOTE-001/006・AUTHZ-001を検証
+- [x] CRUD、複製、ピン、アーカイブ、ゴミ箱、復元、完全削除、ページング
+- [ ] NOTE-001/006・AUTHZ-001を検証（Docker DB待ち）
 
 ## Phase 6: Markdown Editor
 
-- [ ] CodeMirror、toolbar、安全なGFM preview、コードコピー、responsive editor
-- [ ] NOTE-002・XSS確認を検証
+- [x] CodeMirror、安全なGFM preview、responsive editor
+- [ ] Markdown toolbar、コードコピー、NOTE-002・XSS確認を検証
 
 ## Phase 7: 自動保存・復旧・競合
 
-- [ ] autosave、手動保存、version lock、draft復旧、競合UI、beforeunload
-- [ ] NOTE-003/004/005を検証
+- [x] autosave、手動保存、version lock、draft復旧、競合UI、beforeunload
+- [ ] NOTE-003/004/005を検証（Docker DB待ち）
 
 ## Phase 8: 検索・タグ
 
-- [ ] 検索、タグCRUD・正規化、filter、sort
-- [ ] NOTE-007・クォータ・重複を検証
+- [x] API: 検索、タグCRUD・正規化、filter、sort
+- [ ] UIタグ操作、NOTE-007・クォータ・重複を検証
 
 ## Phase 9: 設定・エクスポート
 
-- [ ] profile、theme、password、session revoke、MD/ZIP export、account delete
-- [ ] AUTH-003・NOTE-008・account cascadeを検証
+- [x] profile、theme、password、session revoke、MD/ZIP export、account delete
+- [ ] AUTH-003・NOTE-008・account cascadeを検証（Docker DB待ち）
 
 ## Phase 10: セキュリティ・アクセシビリティ
 
-- [ ] headers、origin/authorization/log audit、axe、keyboard、contrast、payload limits
-- [ ] `SECURITY.md` と手動確認表を作成
+- [x] headers、origin/authorization/log audit、payload limits
+- [ ] axe、keyboard、contrast、dialog focusを検証
+- [x] `SECURITY.md` と手動確認表を作成
 
 ## Phase 11: CI・文書
 
-- [ ] CI、Dependabot、全必須文書、ADR整理
+- [x] CI、Dependabot、全必須文書、ADR整理
 
 ## Phase 12: 最終検証
 

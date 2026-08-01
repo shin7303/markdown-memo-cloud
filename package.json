@@ -24,13 +24,13 @@
     "db:studio": "drizzle-kit studio",
     "db:seed": "tsx db/seed.ts",
     "db:reset:test": "tsx scripts/reset-test-db.ts",
-    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm build && pnpm test:e2e"
+    "verify": "corepack pnpm format:check && corepack pnpm lint && corepack pnpm typecheck && corepack pnpm test:coverage && corepack pnpm build && corepack pnpm test:e2e"
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "1.6.25",
     "@codemirror/commands": "6.10.2",
     "@codemirror/lang-markdown": "6.5.0",
-    "@codemirror/state": "6.5.2",
+    "@codemirror/state": "6.7.1",
     "@codemirror/view": "6.40.0",
     "@radix-ui/react-dialog": "1.1.15",
     "better-auth": "1.6.25",
@@ -51,8 +51,8 @@
     "zod": "4.1.12"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.11.1",
-    "@playwright/test": "1.57.0",
+    "@axe-core/playwright": "4.12.1",
+    "@playwright/test": "1.62.1",
     "@tailwindcss/postcss": "4.1.17",
     "@testing-library/jest-dom": "6.9.1",
     "@testing-library/react": "16.3.0",

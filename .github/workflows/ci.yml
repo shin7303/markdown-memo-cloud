@@ -1,0 +1,44 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: mmc
+          POSTGRES_PASSWORD: mmc_test_password
+          POSTGRES_DB: markdown_memo_cloud_test
+        ports: [5433:5432]
+        options: >-
+          --health-cmd "pg_isready -U mmc -d markdown_memo_cloud_test"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://mmc:mmc_test_password@localhost:5433/markdown_memo_cloud_test
+      DATABASE_URL_DIRECT: postgresql://mmc:mmc_test_password@localhost:5433/markdown_memo_cloud_test
+      BETTER_AUTH_SECRET: test-only-secret-at-least-32-bytes-long
+      BETTER_AUTH_URL: http://127.0.0.1:3100
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3100
+      APP_ENV: test
+      REGISTRATION_ENABLED: "true"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: 24, cache: pnpm }
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium webkit
+      - run: pnpm db:migrate
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test:coverage
+      - run: pnpm build
+      - run: pnpm test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@v6
+        with: { name: playwright-report, path: playwright-report/, if-no-files-found: ignore }
