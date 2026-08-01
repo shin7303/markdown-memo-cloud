@@ -1,0 +1,16 @@
+import { sql } from "@/db/client";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  try {
+    await sql`select 1`;
+    return Response.json({ status: "ok", database: "ok", timestamp: new Date().toISOString() });
+  } catch {
+    return Response.json(
+      { status: "error", database: "unavailable", timestamp: new Date().toISOString() },
+      { status: 503 },
+    );
+  }
+}
