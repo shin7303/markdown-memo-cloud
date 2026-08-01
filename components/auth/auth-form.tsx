@@ -8,9 +8,11 @@ import { safeNextUrl } from "@/lib/utils/next-url";
 export function AuthForm({
   mode,
   registrationEnabled,
+  googleEnabled = false,
 }: {
   mode: "sign-in" | "sign-up";
   registrationEnabled?: boolean;
+  googleEnabled?: boolean;
 }) {
   const router = useRouter();
   const params = useSearchParams();
@@ -58,6 +60,21 @@ export function AuthForm({
       router.refresh();
     } catch {
       setError("通信に失敗しました。接続を確認して再試行してください。");
+    } finally {
+      setPending(false);
+    }
+  }
+  async function signInWithGoogle() {
+    setError("");
+    setPending(true);
+    try {
+      const result = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: safeNextUrl(params.get("next")),
+      });
+      if (result.error) setError("Googleログインを開始できませんでした。再試行してください。");
+    } catch {
+      setError("Googleログインを開始できませんでした。再試行してください。");
     } finally {
       setPending(false);
     }
@@ -132,6 +149,29 @@ export function AuthForm({
             >
               {pending ? "処理中…" : signUp ? "登録する" : "ログイン"}
             </button>
+            {googleEnabled && (
+              <>
+                <div
+                  className="flex items-center gap-3 text-xs text-[var(--muted)]"
+                  aria-hidden="true"
+                >
+                  <span className="h-px flex-1 bg-[var(--border)]" />
+                  または
+                  <span className="h-px flex-1 bg-[var(--border)]" />
+                </div>
+                <button
+                  type="button"
+                  disabled={pending}
+                  onClick={() => void signInWithGoogle()}
+                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded border border-[var(--border)] bg-[var(--surface)] px-4 font-semibold disabled:opacity-60"
+                >
+                  <span aria-hidden="true" className="font-bold text-[#4285f4]">
+                    G
+                  </span>
+                  Googleで続ける
+                </button>
+              </>
+            )}
           </form>
         )}
         <p className="mt-5 text-sm">

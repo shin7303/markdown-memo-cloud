@@ -7,6 +7,8 @@ import { getBaseUrl } from "./base-url";
 
 const registrationDisabled = process.env.REGISTRATION_ENABLED === "false";
 const secret = process.env.BETTER_AUTH_SECRET;
+const googleClientId = process.env.GOOGLE_CLIENT_ID;
+const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
 if (process.env.APP_ENV === "production" && (!secret || secret.length < 32))
   throw new Error("BETTER_AUTH_SECRET must be at least 32 characters in production.");
 
@@ -26,6 +28,16 @@ export const auth = betterAuth({
   trustedOrigins: [getBaseUrl()],
   user: { deleteUser: { enabled: true } },
   emailAndPassword: { enabled: true, minPasswordLength: 12, maxPasswordLength: 128 },
+  socialProviders:
+    googleClientId && googleClientSecret
+      ? {
+          google: {
+            clientId: googleClientId,
+            clientSecret: googleClientSecret,
+            disableSignUp: registrationDisabled,
+          },
+        }
+      : {},
   session: { expiresIn: 60 * 60 * 24 * 7, updateAge: 60 * 60 * 24 },
   rateLimit: {
     enabled: true,

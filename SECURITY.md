@@ -8,6 +8,7 @@
 - Markdownは生HTMLを有効化せず、rehype-sanitizeを通します。`javascript:`等はリンク化せず、外部画像は`img`として読込みません。
 - Zod strict object、文字数・配列数制限、413判定、UUID検証を行います。
 - Better AuthのDBレート制限を有効化し、ログイン・登録・変更・削除に厳しい個別規則を設定します。
+- Google OAuthを有効にする場合、client secretはVercelのserver-only環境変数にのみ保存し、Google Cloud Consoleには本番callback URIを完全一致で登録します。
 
 ## ヘッダーとログ
 
