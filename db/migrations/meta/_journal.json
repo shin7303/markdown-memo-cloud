@@ -8,6 +8,20 @@
       "when": 1785578661745,
       "tag": "0000_loose_tyrannus",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1785592124732,
+      "tag": "0001_pink_jackpot",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1785592522049,
+      "tag": "0002_brainy_bloodscream",
+      "breakpoints": true
     }
   ]
 }
