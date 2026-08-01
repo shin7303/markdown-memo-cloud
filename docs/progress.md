@@ -8,16 +8,16 @@
 - [x] 既存ファイルの調査（仕様書のみ。削除なし）
 - [x] Git状態確認（初期状態では未初期化）
 - [x] Node、pnpm、Docker確認
-- [ ] 本書を `SPEC.md` へ配置
+- [x] 本書を `SPEC.md` へ配置
 - [x] 作業計画を作成
 
 環境記録: Node.js v22.22.1（指定の24.xではない）、pnpm は初期状態で未導入、Docker 29.6.2 / Compose 5.3.1。実装・検証にはDocker PostgreSQLを使用する。
 
 ## Phase 1: プロジェクト初期化
 
-- [ ] Next.js App Router / TypeScript / Tailwind / ESLint / pnpm
-- [ ] 基本ディレクトリ、Prettier、`.gitignore`、`.env.example`、Docker Compose
-- [ ] Lint、型検査、build、Compose設定を検証
+- [x] Next.js App Router / TypeScript / Tailwind / ESLint / pnpm
+- [x] 基本ディレクトリ、Prettier、`.gitignore`、`.env.example`、Docker Compose
+- [x] Lint、型検査、build、Compose設定を検証
 
 ## Phase 2: DB・Drizzle
 

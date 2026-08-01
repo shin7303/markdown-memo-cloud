@@ -1,0 +1,7 @@
+node_modules/
+.next/
+coverage/
+playwright-report/
+test-results/
+SPEC.md
+markdown-memo-cloud-spec-v1.0.0.md

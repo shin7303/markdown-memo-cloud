@@ -1,4 +1,5 @@
 # Markdown Memo Cloud
+
 ## Codex完全自走型 Webアプリケーション詳細仕様書
 
 - 文書バージョン: 1.0.0
@@ -63,16 +64,16 @@
 
 ## 1.2 命名規則
 
-| 用途 | 値 |
-|---|---|
-| 画面表示名 | Markdown Memo Cloud |
-| リポジトリ | `markdown-memo-cloud` |
-| package.json name | `markdown-memo-cloud` |
+| 用途                | 値                                                            |
+| ------------------- | ------------------------------------------------------------- |
+| 画面表示名          | Markdown Memo Cloud                                           |
+| リポジトリ          | `markdown-memo-cloud`                                         |
+| package.json name   | `markdown-memo-cloud`                                         |
 | Vercel project slug | `markdown-memo-cloud`。使用済みなら `markdown-memo-cloud-app` |
-| ローカルDB | `markdown_memo_cloud` |
-| テストDB | `markdown_memo_cloud_test` |
-| Cookie prefix | `mmc` |
-| ログ識別子 | `markdown-memo-cloud` |
+| ローカルDB          | `markdown_memo_cloud`                                         |
+| テストDB            | `markdown_memo_cloud_test`                                    |
+| Cookie prefix       | `mmc`                                                         |
+| ログ識別子          | `markdown-memo-cloud`                                         |
 
 ## 1.3 名前の確認結果
 
@@ -245,40 +246,40 @@ v1.0.0は、次をすべて満たしたときだけ完成とする。
 
 安定版のみを使う。`alpha`、`beta`、`rc`、`canary`は、安定版では要件を満たせないことをADRで説明しない限り使用禁止。
 
-| 分類 | 採用技術 |
-|---|---|
-| Runtime | Node.js 24.x LTS |
-| Package manager | pnpm 10.x |
-| Framework | Next.js 16.2系 App Router |
-| UI runtime | React 19系 |
-| Language | TypeScript 5系、strict mode |
-| Styling | Tailwind CSS 4系 |
-| UI parts | shadcn/ui |
-| Icons | lucide-react |
-| Database | PostgreSQL 16互換 |
-| Production DB | Neon PostgreSQL |
-| Local/Test DB | Docker PostgreSQL 16 |
-| ORM | Drizzle ORM 安定版 |
-| PostgreSQL driver | postgres.js |
-| Authentication | Better Auth 安定版 |
-| Validation | Zod |
-| Markdown editor | CodeMirror 6 |
-| Markdown renderer | react-markdown |
-| Markdown extension | remark-gfm |
-| Sanitizer | rehype-sanitize |
-| Code highlight | rehype-highlight |
-| Theme | next-themes |
-| Date | date-fns |
-| ZIP export | JSZip |
+| 分類                | 採用技術                       |
+| ------------------- | ------------------------------ |
+| Runtime             | Node.js 24.x LTS               |
+| Package manager     | pnpm 10.x                      |
+| Framework           | Next.js 16.2系 App Router      |
+| UI runtime          | React 19系                     |
+| Language            | TypeScript 5系、strict mode    |
+| Styling             | Tailwind CSS 4系               |
+| UI parts            | shadcn/ui                      |
+| Icons               | lucide-react                   |
+| Database            | PostgreSQL 16互換              |
+| Production DB       | Neon PostgreSQL                |
+| Local/Test DB       | Docker PostgreSQL 16           |
+| ORM                 | Drizzle ORM 安定版             |
+| PostgreSQL driver   | postgres.js                    |
+| Authentication      | Better Auth 安定版             |
+| Validation          | Zod                            |
+| Markdown editor     | CodeMirror 6                   |
+| Markdown renderer   | react-markdown                 |
+| Markdown extension  | remark-gfm                     |
+| Sanitizer           | rehype-sanitize                |
+| Code highlight      | rehype-highlight               |
+| Theme               | next-themes                    |
+| Date                | date-fns                       |
+| ZIP export          | JSZip                          |
 | Unit/Component test | Vitest + React Testing Library |
-| API mock | MSW。必要箇所のみ |
-| E2E | Playwright |
-| Accessibility test | @axe-core/playwright |
-| Lint | ESLint |
-| Format | Prettier |
-| CI | GitHub Actions |
-| Hosting | Vercel Hobby |
-| Source hosting | GitHub |
+| API mock            | MSW。必要箇所のみ              |
+| E2E                 | Playwright                     |
+| Accessibility test  | @axe-core/playwright           |
+| Lint                | ESLint                         |
+| Format              | Prettier                       |
+| CI                  | GitHub Actions                 |
+| Hosting             | Vercel Hobby                   |
+| Source hosting      | GitHub                         |
 
 ## 5.1 採用禁止
 
@@ -664,18 +665,18 @@ Better Authが生成する正式なカラム定義を優先し、手作業で省
 
 ## 10.3 `notes`
 
-| カラム | 型 | 制約 |
-|---|---|---|
-| id | uuid | PK, default random |
-| user_id | text | FK user.id, NOT NULL, CASCADE |
-| title | varchar(200) | NOT NULL |
-| content_md | text | NOT NULL, default empty |
-| is_pinned | boolean | NOT NULL, default false |
-| is_archived | boolean | NOT NULL, default false |
-| version | integer | NOT NULL, default 1, >= 1 |
-| created_at | timestamptz | NOT NULL |
-| updated_at | timestamptz | NOT NULL |
-| deleted_at | timestamptz | NULL |
+| カラム      | 型           | 制約                          |
+| ----------- | ------------ | ----------------------------- |
+| id          | uuid         | PK, default random            |
+| user_id     | text         | FK user.id, NOT NULL, CASCADE |
+| title       | varchar(200) | NOT NULL                      |
+| content_md  | text         | NOT NULL, default empty       |
+| is_pinned   | boolean      | NOT NULL, default false       |
+| is_archived | boolean      | NOT NULL, default false       |
+| version     | integer      | NOT NULL, default 1, >= 1     |
+| created_at  | timestamptz  | NOT NULL                      |
+| updated_at  | timestamptz  | NOT NULL                      |
+| deleted_at  | timestamptz  | NULL                          |
 
 ### 制約
 
@@ -694,14 +695,14 @@ Better Authが生成する正式なカラム定義を優先し、手作業で省
 
 ## 10.4 `tags`
 
-| カラム | 型 | 制約 |
-|---|---|---|
-| id | uuid | PK |
-| user_id | text | FK user.id, NOT NULL, CASCADE |
-| name | varchar(30) | NOT NULL |
-| normalized_name | varchar(30) | NOT NULL |
-| created_at | timestamptz | NOT NULL |
-| updated_at | timestamptz | NOT NULL |
+| カラム          | 型          | 制約                          |
+| --------------- | ----------- | ----------------------------- |
+| id              | uuid        | PK                            |
+| user_id         | text        | FK user.id, NOT NULL, CASCADE |
+| name            | varchar(30) | NOT NULL                      |
+| normalized_name | varchar(30) | NOT NULL                      |
+| created_at      | timestamptz | NOT NULL                      |
+| updated_at      | timestamptz | NOT NULL                      |
 
 ### 制約
 
@@ -711,11 +712,11 @@ Better Authが生成する正式なカラム定義を優先し、手作業で省
 
 ## 10.5 `note_tags`
 
-| カラム | 型 | 制約 |
-|---|---|---|
-| note_id | uuid | FK notes.id, CASCADE |
-| tag_id | uuid | FK tags.id, CASCADE |
-| created_at | timestamptz | NOT NULL |
+| カラム     | 型          | 制約                 |
+| ---------- | ----------- | -------------------- |
+| note_id    | uuid        | FK notes.id, CASCADE |
+| tag_id     | uuid        | FK tags.id, CASCADE  |
+| created_at | timestamptz | NOT NULL             |
 
 - `(note_id, tag_id)` を複合主キーにする
 - 1メモ10タグまで
@@ -723,14 +724,14 @@ Better Authが生成する正式なカラム定義を優先し、手作業で省
 
 ## 10.6 `user_preferences`
 
-| カラム | 型 | 制約 |
-|---|---|---|
-| user_id | text | PK, FK user.id, CASCADE |
-| theme | varchar(10) | system/light/dark |
-| desktop_view | varchar(20) | split/editor/preview |
-| editor_font_size | integer | 12〜24 |
-| created_at | timestamptz | NOT NULL |
-| updated_at | timestamptz | NOT NULL |
+| カラム           | 型          | 制約                    |
+| ---------------- | ----------- | ----------------------- |
+| user_id          | text        | PK, FK user.id, CASCADE |
+| theme            | varchar(10) | system/light/dark       |
+| desktop_view     | varchar(20) | split/editor/preview    |
+| editor_font_size | integer     | 12〜24                  |
+| created_at       | timestamptz | NOT NULL                |
+| updated_at       | timestamptz | NOT NULL                |
 
 ユーザー作成後、初回アクセス時にデフォルト設定をUpsertする。
 
@@ -856,18 +857,18 @@ WHERE id = :noteId
 
 # 12. 画面とルーティング
 
-| URL | 内容 | 認証 |
-|---|---|---|
-| `/` | ランディングページ | 不要 |
-| `/sign-in` | ログイン | 不要 |
-| `/sign-up` | 新規登録 | 不要 |
-| `/notes` | 通常メモ一覧 | 必須 |
-| `/notes/[noteId]` | メモ編集 | 必須 |
-| `/archive` | アーカイブ一覧 | 必須 |
-| `/trash` | ゴミ箱 | 必須 |
-| `/settings/profile` | 表示名・テーマ | 必須 |
-| `/settings/security` | パスワード・セッション | 必須 |
-| `/settings/data` | エクスポート・アカウント削除 | 必須 |
+| URL                  | 内容                         | 認証 |
+| -------------------- | ---------------------------- | ---- |
+| `/`                  | ランディングページ           | 不要 |
+| `/sign-in`           | ログイン                     | 不要 |
+| `/sign-up`           | 新規登録                     | 不要 |
+| `/notes`             | 通常メモ一覧                 | 必須 |
+| `/notes/[noteId]`    | メモ編集                     | 必須 |
+| `/archive`           | アーカイブ一覧               | 必須 |
+| `/trash`             | ゴミ箱                       | 必須 |
+| `/settings/profile`  | 表示名・テーマ               | 必須 |
+| `/settings/security` | パスワード・セッション       | 必須 |
+| `/settings/data`     | エクスポート・アカウント削除 | 必須 |
 
 ## 12.1 認証済みレイアウト
 
@@ -1186,19 +1187,19 @@ v1.0ではMarkdown画像を外部から直接読み込まない。
 
 ## 16.3 ステータス
 
-| HTTP | 用途 |
-|---|---|
-| 200 | 取得・更新成功 |
-| 201 | 作成成功 |
-| 204 | 削除等の本文なし成功 |
-| 400 | JSON形式、クエリ形式が不正 |
-| 401 | 未認証 |
-| 404 | 存在しない、または所有者でない |
-| 409 | version競合、一意制約競合 |
-| 413 | ペイロード過大 |
-| 422 | 入力値またはクォータ違反 |
-| 429 | レート制限 |
-| 500 | 予期しないサーバーエラー |
+| HTTP | 用途                           |
+| ---- | ------------------------------ |
+| 200  | 取得・更新成功                 |
+| 201  | 作成成功                       |
+| 204  | 削除等の本文なし成功           |
+| 400  | JSON形式、クエリ形式が不正     |
+| 401  | 未認証                         |
+| 404  | 存在しない、または所有者でない |
+| 409  | version競合、一意制約競合      |
+| 413  | ペイロード過大                 |
+| 422  | 入力値またはクォータ違反       |
+| 429  | レート制限                     |
+| 500  | 予期しないサーバーエラー       |
 
 ## 16.4 エンドポイント
 
@@ -1493,7 +1494,7 @@ localStorage容量超過時はアプリを落とさず、「端末内の下書�
 
 例:
 
-- ` Ｐｙｔｈｏｎ ` → normalized `python`
+- `Ｐｙｔｈｏｎ` → normalized `python`
 - `仕事  メモ` → normalized `仕事 メモ`
 
 ## 19.3 タグ操作
@@ -1584,15 +1585,15 @@ markdown-memo-cloud-export-YYYYMMDD-HHmmss.zip
 
 例:
 
-| 状況 | 表示 |
-|---|---|
-| 通信失敗 | 保存できませんでした。接続を確認して再試行してください。 |
-| 競合 | 別の端末で更新されています。内容を選択してください。 |
-| 401 | セッションの有効期限が切れました。再度ログインしてください。 |
-| 404 | メモが見つかりません。 |
-| 上限 | メモの上限500件に達しました。 |
-| 本文過大 | 本文は100,000文字以内にしてください。 |
-| 429 | 操作が多すぎます。しばらくしてから再試行してください。 |
+| 状況     | 表示                                                         |
+| -------- | ------------------------------------------------------------ |
+| 通信失敗 | 保存できませんでした。接続を確認して再試行してください。     |
+| 競合     | 別の端末で更新されています。内容を選択してください。         |
+| 401      | セッションの有効期限が切れました。再度ログインしてください。 |
+| 404      | メモが見つかりません。                                       |
+| 上限     | メモの上限500件に達しました。                                |
+| 本文過大 | 本文は100,000文字以内にしてください。                        |
+| 429      | 操作が多すぎます。しばらくしてから再試行してください。       |
 
 ## 21.2 サーバーログ
 
@@ -1750,13 +1751,13 @@ WCAG 2.2 AAを目標とする。
 
 # 25. キーボードショートカット
 
-| 操作 | Windows/Linux | macOS |
-|---|---|---|
-| 保存 | Ctrl+S | Cmd+S |
-| 新規メモ | Ctrl+N | Cmd+N |
-| 検索へ移動 | Ctrl+K | Cmd+K |
-| 編集/プレビュー切替 | Ctrl+Shift+V | Cmd+Shift+V |
-| ダイアログを閉じる | Esc | Esc |
+| 操作                | Windows/Linux | macOS       |
+| ------------------- | ------------- | ----------- |
+| 保存                | Ctrl+S        | Cmd+S       |
+| 新規メモ            | Ctrl+N        | Cmd+N       |
+| 検索へ移動          | Ctrl+K        | Cmd+K       |
+| 編集/プレビュー切替 | Ctrl+Shift+V  | Cmd+Shift+V |
+| ダイアログを閉じる  | Esc           | Esc         |
 
 入力欄内でブラウザ標準操作を不必要に奪わない。ショートカット一覧をヘルプダイアログで確認可能にする。
 

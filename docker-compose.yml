@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: mmc
+      POSTGRES_PASSWORD: mmc_dev_password
+      POSTGRES_DB: markdown_memo_cloud
+    ports: ["5432:5432"]
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mmc -d markdown_memo_cloud"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  db-test:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: mmc
+      POSTGRES_PASSWORD: mmc_test_password
+      POSTGRES_DB: markdown_memo_cloud_test
+    ports: ["5433:5432"]
+    tmpfs: ["/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mmc -d markdown_memo_cloud_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  postgres-data:
