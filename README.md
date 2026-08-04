@@ -7,6 +7,10 @@
 
 ![Markdown Memo Cloud のトップ画面](docs/screenshot.webp)
 
+> **Vibe Coding で開発しました。** 人間が [SPEC.md](SPEC.md) に機能・制約・受け入れ条件を定義し、実装は **Codex** が担当。
+> AIの出力を自動採用せず、TypeScript strict・ESLint・Vitest・Playwright・DB制約の5重で検証しています。
+> 詳細は [AI開発記録](docs/ai-development.md) を参照してください。
+
 Markdownで書き、どの端末からでも読める個人用クラウドメモです。日本語UIで、Markdown編集、安全なプレビュー、自動保存、タグ、検索、アーカイブ、ゴミ箱、エクスポートを提供します。業務アプリで必ず必要になる認証・権限・データ整合性・XSS対策を一通り実装した、Next.js 16 App Routerの実装サンプルでもあります。
 
 ## この実装の見どころ
@@ -19,6 +23,7 @@ Markdownで書き、どの端末からでも読める個人用クラウドメモ
 | 障害耐性 | 自動保存＋ローカル下書き。通信断や離脱で書きかけを失わない |
 | ドキュメント | 設計（ARCHITECTURE.md）、脅威分析（SECURITY.md）、デプロイ手順（DEPLOYMENT.md）、テスト方針（TESTING.md）を分離して整備 |
 | テスト | Vitestの単体／結合テストとPlaywright E2E（導線・モバイル・アクセシビリティ）。CIで型検査・Lint・テスト・本番ビルドを実行 |
+| AI開発の統制 | 仕様書を唯一の入力にし、認証まわりはライブラリ公式ドキュメントを都度参照させてBetter Auth / Next.js 16の現行仕様に追従 |
 
 ## 主な機能
 
