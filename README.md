@@ -1,8 +1,24 @@
 # Markdown Memo Cloud
 
-Markdownで書き、どの端末からでも読める個人用クラウドメモです。日本語UIで、Markdown編集、安全なプレビュー、自動保存、タグ、検索、アーカイブ、ゴミ箱、エクスポートを提供します。
+**認証・DB・排他制御まで作り込んだ、個人用クラウドメモアプリです。**
 
-公開URL: <https://markdown-memo-cloud.vercel.app>
+[![デモを触る](https://img.shields.io/badge/demo-markdown--memo--cloud.vercel.app-4f39e6?style=for-the-badge)](https://markdown-memo-cloud.vercel.app)
+[![ポートフォリオ](https://img.shields.io/badge/portfolio-shin7303.github.io-14181f?style=for-the-badge)](https://shin7303.github.io)
+
+![Markdown Memo Cloud のトップ画面](docs/screenshot.webp)
+
+Markdownで書き、どの端末からでも読める個人用クラウドメモです。日本語UIで、Markdown編集、安全なプレビュー、自動保存、タグ、検索、アーカイブ、ゴミ箱、エクスポートを提供します。業務アプリで必ず必要になる認証・権限・データ整合性・XSS対策を一通り実装した、Next.js 16 App Routerの実装サンプルでもあります。
+
+## この実装の見どころ
+
+| 観点 | やったこと |
+| --- | --- |
+| 認証と権限 | Better Authによるメール／パスワード認証とDBセッション。全APIで所有者条件をクエリに含め、他人のメモへ到達しない |
+| データ整合性 | 楽観的ロックで競合を検出。上書き事故を防ぎ、衝突した編集内容は別メモとして退避 |
+| XSS対策 | GFMプレビューで生HTMLと危険なURLスキームを無効化し、外部画像を読み込まない |
+| 障害耐性 | 自動保存＋ローカル下書き。通信断や離脱で書きかけを失わない |
+| ドキュメント | 設計（ARCHITECTURE.md）、脅威分析（SECURITY.md）、デプロイ手順（DEPLOYMENT.md）、テスト方針（TESTING.md）を分離して整備 |
+| テスト | Vitestの単体／結合テストとPlaywright E2E（導線・モバイル・アクセシビリティ）。CIで型検査・Lint・テスト・本番ビルドを実行 |
 
 ## 主な機能
 
@@ -14,7 +30,7 @@ Markdownで書き、どの端末からでも読める個人用クラウドメモ
 
 ## 技術
 
-Next.js 16 App Router、React 19、TypeScript、Tailwind CSS 4、PostgreSQL 16、Drizzle ORM、postgres.js、Better Auth、CodeMirror 6、Vitest、Playwright。
+Next.js 16 App Router、React 19、TypeScript、Tailwind CSS 4、PostgreSQL 16、Drizzle ORM、postgres.js、Better Auth、CodeMirror 6、Vitest、Playwright。ホスティングはVercel、DBはNeon。
 
 ## ローカル起動
 
